@@ -1,0 +1,33 @@
+name: Web & Scripts CI
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'backend/**'
+      - 'frontend/**'
+      - 'start.sh'
+      - '.github/workflows/web-ci.yml'
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  check-web-and-scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Check start.sh syntax
+        run: bash -n start.sh
+      - name: Verify backend
+        working-directory: backend
+        run: |
+          npm ci
+          npm run check
+      - name: Build frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
