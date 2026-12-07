@@ -68,3 +68,7 @@ cd frontend && npm install && cd ..
 ./start.sh   # 同时启动后端 API 与前端 Vite
 ```
 也可分开启动：在 backend/ 与 frontend/ 下各执行 npm run dev，前端默认 5173 端口。
+
+## 发行版
+
+- 最新正式发行版：[`v1.0.0`](https://github.com/110we/KaliDroid-Ops/releases/tag/v1.0.0)（含完整发行包与 `SHA256SUMS.txt` 校验清单）。
