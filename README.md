@@ -48,6 +48,10 @@ cd frontend && npm install && npm run dev
 
 产物路径：`app/build/outputs/apk/debug/app-debug.apk`
 
+## 跨仓库协作
+
+本仓库的协作职责、接口边界与集成状态见 [INTEGRATION.md](INTEGRATION.md)。跨仓库改动在独立集成分支和 PR 中进行；原始仓库历史保持不变。
+
 ## 使用方法
 
 ### 环境要求
@@ -67,8 +71,8 @@ cd backend && npm install && cd ..
 cd frontend && npm install && cd ..
 ./start.sh   # 同时启动后端 API 与前端 Vite
 ```
-也可分开启动：在 backend/ 与 frontend/ 下各执行 npm run dev，前端默认 5173 端口。
+也可分开启动：在 `backend/` 与 `frontend/` 下各执行 `npm run dev`，前端默认 `5173` 端口。
 
 ## 发行版
 
-- 最新正式发行版：[`v1.0.0`](https://github.com/110we/KaliDroid-Ops/releases/tag/v1.0.0)（含完整发行包与 `SHA256SUMS.txt` 校验清单）。
+- 最新正式发行版：[`v1.1.0`](https://github.com/110we/KaliDroid-Ops/releases/tag/v1.1.0)（含命令执行边界加固、统一工具注册表契约、APK 构建与 `SHA256SUMS.txt` 校验清单）。
