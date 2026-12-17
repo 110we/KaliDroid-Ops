@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatGPT Desktop</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-theme="dark">
+  <div class="workspace">
+    <!-- Left Pane: Projects & Conversation History -->
+    <aside class="pane pane-left" id="leftPane">
+      <div class="pane-header">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span>ChatGPT 桌面端</span>
+        </div>
+        <button id="newChatBtn" class="btn btn-primary" title="Ctrl/Cmd + K">+ 新对话</button>
+      </div>
+
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="搜索历史会话..." />
+      </div>
+
+      <div class="section-bar">
+        <span>项目工作区</span>
+        <button id="addProjectBtn" class="btn-ghost" type="button">+ 新建</button>
+      </div>
+      <div id="projectList" class="project-list"></div>
+
+      <div class="section-bar">
+        <span>会话历史</span>
+      </div>
+      <div id="convList" class="conv-list"></div>
+    </aside>
+
+    <!-- Center Pane: Streaming Chat Workspace -->
+    <main class="pane pane-center">
+      <header class="chat-header">
+        <div class="chat-title-wrap">
+          <h1 id="chatTitle">新对话</h1>
+          <span id="modelBadge" class="badge">gpt-4o-mini</span>
+        </div>
+        <div class="chat-actions">
+          <button id="exportBtn" class="btn btn-sec" type="button">导出 Markdown</button>
+          <button id="toggleInspectorBtn" class="btn btn-sec" type="button">设置 / 记忆</button>
+        </div>
+      </header>
+
+      <section id="messageList" class="message-list"></section>
+
+      <footer class="composer">
+        <div id="attachmentBar" class="attachment-bar"></div>
+        <textarea
+          id="promptInput"
+          rows="3"
+          placeholder="输入消息…（Enter 发送，Shift+Enter 换行，支持附加图片与文本文件）"
+        ></textarea>
+        <div class="composer-bar">
+          <div class="composer-left">
+            <label class="btn btn-sec file-label">
+              📎 附件
+              <input id="fileInput" type="file" multiple hidden />
+            </label>
+            <span id="statusHint" class="hint">就绪 · 仅使用官方 OpenAI API</span>
+          </div>
+          <div class="composer-right">
+            <button id="stopBtn" class="btn btn-danger" type="button" hidden>停止生成</button>
+            <button id="sendBtn" class="btn btn-primary" type="button">发送</button>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Right Pane: Official API Config, Model & Local Memory -->
+    <aside class="pane pane-right" id="rightPane">
+      <div class="pane-header">
+        <span>模型与设置</span>
+        <button id="themeBtn" class="btn-ghost" type="button">切换主题</button>
+      </div>
+
+      <div class="inspector-scroll">
+        <div class="field">
+          <label for="modelSelect">模型选择</label>
+          <select id="modelSelect"></select>
+        </div>
+        <div class="field">
+          <label for="baseUrlInput">官方 API Base URL</label>
+          <input id="baseUrlInput" type="url" placeholder="https://api.openai.com/v1" />
+        </div>
+        <div class="field">
+          <label for="apiKeyInput">OpenAI API Key（本地加密保存）</label>
+          <input id="apiKeyInput" type="password" autocomplete="off" placeholder="sk-..." />
+        </div>
+        <div class="field">
+          <label for="tempInput">Temperature：<span id="tempVal">0.7</span></label>
+          <input id="tempInput" type="range" min="0" max="1.5" step="0.1" value="0.7" />
+        </div>
+        <div class="field">
+          <label for="sysPromptInput">系统提示词 / 个性化设定</label>
+          <textarea id="sysPromptInput" rows="3"></textarea>
+        </div>
+        <button id="saveSettingsBtn" class="btn btn-primary full" type="button">保存设置</button>
+
+        <hr class="divider" />
+
+        <div class="section-bar">
+          <span>本地记忆（自动注入上下文）</span>
+        </div>
+        <div class="memory-add">
+          <input id="memoryInput" type="text" placeholder="添加长期偏好或项目背景..." />
+          <button id="addMemoryBtn" class="btn btn-sec" type="button">添加</button>
+        </div>
+        <div id="memoryList" class="memory-list"></div>
+      </div>
+    </aside>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
